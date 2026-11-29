@@ -58,6 +58,7 @@ MSG_TIME_QUERY = 1452    # OPTimeQuery
 MSG_NET_KEYBOARD = 1550  # OPNetKeyboard (remote key presses on the local GUI)
 
 OK_CODES = {100, 150}
+RESTART_CODES = {150, 602, 603}   # setting saved, takes effect after a reboot
 RET_TEXT = {
     100: "OK", 101: "unknown error", 102: "unsupported", 103: "illegal request",
     104: "user already logged in", 105: "user not logged in",
@@ -65,7 +66,7 @@ RET_TEXT = {
     109: "search failed / no file found", 117: "message format error",
     119: "no file found", 150: "OK, restart required",
     203: "wrong password", 205: "user locked", 206: "user blacklisted",
-    602: "restart required", 605: "not supported", 607: "config does not exist",
+    602: "saved, restart required", 603: "saved, reboot required", 605: "not supported", 607: "config does not exist",
 }
 
 
@@ -241,7 +242,9 @@ class Client:
 
     def set_config(self, name: str, value):
         r = self.request(MSG_CONFIG_SET, {"Name": name, name: value, "SessionID": self.sid})
-        if r.get("Ret") not in OK_CODES:
+        if r.get("Ret") in RESTART_CODES:
+            self.restart_needed = True
+        elif r.get("Ret") not in OK_CODES:
             raise DVRIPError(f"set {name} failed: {ret_str(r.get('Ret'))}")
         return r
 
@@ -1166,10 +1169,12 @@ def cmd_set(args, key_path, label):
     val = args.state == "on"
     with make_client(args) as c:
         old = c.set_config_key(section, key, val)
+        restart = getattr(c, "restart_needed", False)
     if old == val:
         print(f"{label} already {args.state}.")
     else:
-        print(f"{label}: {old} -> {val}")
+        print(f"{label}: {old} -> {val}"
+              + ("  (saved; takes effect after the NVR reboots)" if restart else ""))
 
 
 def main():

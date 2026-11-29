@@ -44,7 +44,8 @@ and also in the JSON as `"SessionID": "0x0000000B"`.
 `0-9A-Za-z`, giving 8 characters. The empty password gives `tlJwpbo6`.
 
 Common `Ret` codes: 100 OK, 106/203 wrong username or password, 205 account locked,
-119 no file found.
+119 no file found, 150/602/603 setting saved but only takes effect after a reboot (seen
+when turning off `NetWork.Nat.NatEnable`).
 
 ## Searching recordings (1440)
 
