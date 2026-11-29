@@ -1,0 +1,15 @@
+# build output
+build/
+dist/
+*.spec
+*.ico
+__pycache__/
+*.pyc
+
+# recordings and test media - never commit footage
+*.h264
+*.h265
+*.mp4
+*.part
+recordings/
+test/
