@@ -1,5 +1,12 @@
 # xm-nvr-downloader
 
+> [!CAUTION]
+> TRIGGER WARNING! This repo is almost completely vibe coded. If you don't
+> like that, feel free to use the findings to implement things yourself.
+>
+> I'm just making the most of Claude before shareholders force it to
+> start making money.
+
 Download recordings from a **Xiongmai-based NVR/DVR** (the kind you use with the **XMEye**
 app) straight over your local network: no cloud and no Chinese relay server. The device
 can be fully cut off from the internet.
